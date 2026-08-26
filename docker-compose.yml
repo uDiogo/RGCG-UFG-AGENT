@@ -1,0 +1,29 @@
+services:
+  langflow:
+    build: ./LANGFLOW
+    ports:
+      - "7860:7860"
+    volumes:
+      - langflow-data:/home/user/.langflow
+      - ./BACKEND:/home/user/flows
+      - ./chroma_db:/home/user/chroma_db
+    environment:
+      - LANGFLOW_AUTO_LOGIN=true
+      - LANGFLOW_SKIP_AUTH_AUTO_LOGIN=true
+      - LANGFLOW_NO_API_KEY_REQUIRED=true
+      - LANGFLOW_LOAD_FLOWS_PATH=/home/user/flows
+    restart: unless-stopped
+
+  frontend:
+    build: ./FRONTEND
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./FRONTEND:/app
+      - /app/node_modules
+    depends_on:
+      - langflow
+    restart: unless-stopped
+
+volumes:
+  langflow-data:

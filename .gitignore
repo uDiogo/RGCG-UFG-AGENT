@@ -1,0 +1,27 @@
+# Dependências Node.js
+node_modules/
+
+# Dados do ChromaDB (gerado após ingestão)
+chroma_db/
+
+# Logs e cache
+*.log
+.DS_Store
+Thumbs.db
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Build do Vite
+FRONTEND/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker volumes locais
+langflow-data/
