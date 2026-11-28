@@ -61,7 +61,7 @@ Este projeto implementa um assistente virtual acadêmico que utiliza IA generati
 | ------------ | ------------------------------ | -------------------------------------------- |
 | **Frontend** | React 18 + Vite 5              | Interface de chat responsiva                 |
 | **Backend**  | Langflow                       | Orquestração do agente e pipeline RAG        |
-| **Embedding**| Cohere (embed-english-light-v3.0) | Geração de embeddings vetoriais           |
+| **Embedding**| Cohere (embed-multilingual-light-v3.0) | Geração de embeddings vetoriais           |
 | **Vector DB**| ChromaDB                       | Armazenamento e busca de vetores             |
 | **Infra**    | Docker Compose                 | Orquestração dos containers                  |
 
@@ -85,7 +85,6 @@ RGCG-UFG-AGENT/
 │   └── vite.config.js                # Config Vite + proxy para Langflow
 ├── LANGFLOW/
 │   └── Dockerfile                    # Container do Langflow + dependências
-├── chroma_db/                        # Dados persistidos do ChromaDB (gerado)
 ├── docker-compose.yml                # Orquestração dos serviços
 ├── .gitignore
 └── README.md
@@ -111,7 +110,7 @@ cd RGCG-UFG-AGENT
 ### 2. Suba os containers
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 Aguarde até ver a mensagem:
@@ -124,11 +123,9 @@ Aguarde até ver a mensagem:
 
 1. Acesse o Langflow em **http://localhost:7860**
 2. Abra o flow **RGCG-UFG-AGENT**
-3. No componente **Cohere Embeddings**, insira sua API Key da Cohere
-4. No componente **Chroma DB**, configure:
-   - **Persist Directory**: `/home/user/chroma_db`
-5. Execute o pipeline de ingestão clicando no botão ▶️
-6. Salve o flow (Ctrl+S)
+3. Insira a mesma chave nos dois componentes **Cohere Embeddings** e no componente **Cohere Language Models**.
+4. Salve o flow no Langflow.
+5. Execute o flow uma vez pelo botão ▶️ para processar a resolução e preencher a coleção vetorial.
 
 ### 4. Acesse o chat
 
@@ -153,13 +150,20 @@ Abra **http://localhost:5173** no navegador e comece a fazer perguntas sobre o R
 | Frontend | http://localhost:5173        | Interface de chat      |
 | Langflow | http://localhost:7860        | Painel do agente       |
 
+Por padrão, o frontend usa a porta `5173`. Se ela estiver ocupada, defina `FRONTEND_PORT` no arquivo `.env` local, por exemplo `FRONTEND_PORT=5174`.
+
 ---
 
 ## 📌 Observações
 
-- Os **embeddings são persistidos** na pasta `chroma_db/`. Após a primeira ingestão, não é necessário re-processar o documento em reinícios posteriores.
+- O Langflow e o ChromaDB persistem em volumes Docker. O volume `langflow-data-1-11-5` isola esta versão do banco criado pela imagem `latest`. Depois da primeira ingestão, não é necessário reprocessar o documento ao reiniciar os containers.
 - O frontend utiliza um **proxy reverso** (Vite) para redirecionar chamadas `/api` ao Langflow, evitando problemas de CORS.
 - O flow do Langflow é carregado automaticamente a partir da pasta `BACKEND/` via variável `LANGFLOW_LOAD_FLOWS_PATH`.
+- O Langflow fica na versão 1.11.5 registrada no flow, e o banco Chroma fica em volume Docker.
+
+### Parar os serviços
+
+Use `Ctrl+C` ou execute `docker compose down`. Os dados são preservados. O comando `docker compose down -v` apaga os volumes, incluindo a configuração salva no Langflow e a coleção do Chroma.
 
 ---
 
