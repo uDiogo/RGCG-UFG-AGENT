@@ -12,4 +12,7 @@ RUN pip install --no-cache-dir \
     langchain-chroma \
     langchain-cohere
 
+# Corrige o ponto de montagem para novos volumes herdarem a permissão de escrita do Langflow.
+RUN mkdir -p /home/user/chroma_db && chown 1000:0 /home/user/chroma_db
+
 USER user
