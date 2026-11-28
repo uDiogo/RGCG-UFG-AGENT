@@ -651,7 +651,7 @@
                 "trace_as_metadata": true,
                 "track_in_telemetry": false,
                 "type": "other",
-                "value": ""
+                "value": "/home/user/flows/Resolucao_CEPEC_2022_1791.pdf"
               },
               "file_path_str": {
                 "_input_type": "StrInput",
@@ -1737,7 +1737,7 @@
                 "trace_as_metadata": true,
                 "track_in_telemetry": false,
                 "type": "str",
-                "value": ""
+                "value": "/home/user/chroma_db"
               },
               "search_query": {
                 "_input_type": "QueryInput",
@@ -1942,7 +1942,7 @@
                 "title_case": false,
                 "track_in_telemetry": false,
                 "type": "str",
-                "value": "aceJZ8IFsvdG6niSH6Aw2Z09U89tZpITIQHnkmhC"
+                "value": ""
               },
               "code": {
                 "advanced": true,
@@ -2015,7 +2015,7 @@
                 "trace_as_metadata": true,
                 "track_in_telemetry": true,
                 "type": "str",
-                "value": "embed-english-light-v3.0"
+                "value": "embed-multilingual-light-v3.0"
               },
               "request_timeout": {
                 "_input_type": "FloatInput",
@@ -2217,7 +2217,7 @@
                 "title_case": false,
                 "track_in_telemetry": false,
                 "type": "str",
-                "value": "aceJZ8IFsvdG6niSH6Aw2Z09U89tZpITIQHnkmhC"
+                "value": ""
               },
               "code": {
                 "advanced": true,
@@ -2290,7 +2290,7 @@
                 "trace_as_metadata": true,
                 "track_in_telemetry": true,
                 "type": "str",
-                "value": "embed-english-light-v3.0"
+                "value": "embed-multilingual-light-v3.0"
               },
               "request_timeout": {
                 "_input_type": "FloatInput",
@@ -3069,7 +3069,7 @@
                 "trace_as_metadata": true,
                 "track_in_telemetry": false,
                 "type": "str",
-                "value": ""
+                "value": "/home/user/chroma_db"
               },
               "search_query": {
                 "_input_type": "QueryInput",

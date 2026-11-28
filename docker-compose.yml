@@ -2,11 +2,14 @@ services:
   langflow:
     build: ./LANGFLOW
     ports:
-      - "7860:7860"
+      # A autenticação do Langflow está desativada para a demonstração local.
+      # As portas ficam acessíveis apenas neste computador.
+      - "127.0.0.1:7860:7860"
     volumes:
-      - langflow-data:/home/user/.langflow
-      - ./BACKEND:/home/user/flows
-      - ./chroma_db:/home/user/chroma_db
+      # Volume isolado da instalação recente (Langflow 1.13+ pode migrar o banco).
+      - langflow-data-1-11-5:/home/user/.langflow
+      - ./BACKEND:/home/user/flows:ro
+      - chroma-data:/home/user/chroma_db
     environment:
       - LANGFLOW_AUTO_LOGIN=true
       - LANGFLOW_SKIP_AUTH_AUTO_LOGIN=true
@@ -17,7 +20,7 @@ services:
   frontend:
     build: ./FRONTEND
     ports:
-      - "5173:5173"
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:5173"
     volumes:
       - ./FRONTEND:/app
       - /app/node_modules
@@ -26,4 +29,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  langflow-data:
+  langflow-data-1-11-5:
+  chroma-data:

@@ -1,4 +1,4 @@
-FROM langflowai/langflow:latest
+FROM langflowai/langflow:1.11.5
 
 # Instala as dependencias das extensoes usadas no flow
 # - chromadb: vector store Chroma
