@@ -1,4 +1,4 @@
-FROM langflowai/langflow:latest
+FROM langflowai/langflow:1.11.5
 
 # Instala as dependencias das extensoes usadas no flow
 # - chromadb: vector store Chroma
@@ -11,5 +11,8 @@ RUN pip install --no-cache-dir \
     cohere \
     langchain-chroma \
     langchain-cohere
+
+# Corrige o ponto de montagem para novos volumes herdarem a permissão de escrita do Langflow.
+RUN mkdir -p /home/user/chroma_db && chown 1000:0 /home/user/chroma_db
 
 USER user
